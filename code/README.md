@@ -32,8 +32,8 @@ python plots.py
 ```
 pip install jellyfish recordlinkage scikit-learn
 for s in 1 2 3 4 5; do SEED=$s OUT=test_s$s.csv python generate_param.py; done
-SEED=11 MISSING_DATE=0.3 ERRS=1,2,2,3 FIRST=1 OUT=test_hard.csv python generate_param.py
-python evaluate.py test_s1.csv test_s2.csv test_s3.csv test_s4.csv test_s5.csv test_hard.csv
+for s in 11 12 13 14 15; do SEED=$s MISSING_DATE=0.3 ERRS=1,2,2,3 FIRST=1 OUT=test_hard$s.csv python generate_param.py; done
+python evaluate.py test_s?.csv test_hard1?.csv
 ```
 
 Правила и порог 70 % подобраны на `clients.csv`, на остальных базах они не меняются.
@@ -42,7 +42,7 @@ python evaluate.py test_s1.csv test_s2.csv test_s3.csv test_s4.csv test_s5.csv t
 Дополнительно (классификаторы только на схожести полей и телефон как признак), после тех же баз:
 
 ```
-python extra.py test_s1.csv test_s2.csv test_s3.csv test_s4.csv test_s5.csv test_hard.csv
+python extra.py test_s?.csv test_hard1?.csv
 ```
 
 Результат пишется в `results_extra.json`.
