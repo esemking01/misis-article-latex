@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 
 out = sys.argv[1] if len(sys.argv) > 1 else "f1_threshold.pdf"
 r = json.load(open("results.json", encoding="utf-8"))["results"]
-labels = ["исходный", "+ нормализация", "+ проверка пола", "+ дата рождения"]
+labels = ["исходный", "с нормализацией", "с проверкой пола", "с проверкой даты"]
 colors = ["#257de0", "#f47230", "#00b894", "#f2a600"]
 markers = ["o", "s", "^", "D"]
 styles = ["-", "--", "-.", "-"]
