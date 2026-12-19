@@ -1,0 +1,18 @@
+{
+ "jaccard_best_T": 78,
+ "jaccard": {
+  "P": 0.651,
+  "R": 0.848,
+  "F1": 0.737,
+  "fp": 535,
+  "fn": 179
+ },
+ "soundex": {
+  "P": 0.568,
+  "R": 0.688,
+  "F1": 0.622,
+  "fp": 618,
+  "fn": 367
+ },
+ "true_pairs_first_letter_differs": 0
+}

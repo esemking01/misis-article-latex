@@ -46,3 +46,11 @@ python extra.py test_s?.csv test_hard1?.csv
 ```
 
 Результат пишется в `results_extra.json`.
+
+Коэффициент Жаккара и Soundex на исходной базе (нужен `jellyfish`):
+
+```
+python baselines_extra.py
+```
+
+Результат пишется в `results_baselines.json`.

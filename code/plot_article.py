@@ -5,6 +5,7 @@ import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.ticker
 
 out = sys.argv[1] if len(sys.argv) > 1 else "f1_threshold.pdf"
 r = json.load(open("results.json", encoding="utf-8"))["results"]
@@ -23,7 +24,8 @@ for k, lab, c, m, ls in zip(r, labels, colors, markers, styles):
     ax.plot(ts, [r[k][str(t)]["f1"] for t in ts], ls, color=c, marker=m, markersize=3.5,
             lw=1.4, label=lab, markeredgecolor="white", markeredgewidth=0.5)
 ax.set_xlabel("порог схожести $T$, %")
-ax.set_ylabel("F1-мера")
+ax.set_ylabel("$F_1$")
+ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:.1f}".replace(".", ",")))
 ax.set_ylim(0, 1.02)
 ax.set_xticks(range(50, 100, 5))
 ax.grid(axis="y", color="#e0e0e0", lw=0.5)
